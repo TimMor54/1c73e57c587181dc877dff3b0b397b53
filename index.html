@@ -1,0 +1,710 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>ООПТ России (4)</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding: 0.125rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+	border-collapse: collapse;
+}
+
+table {
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	transform: scale(1.5);
+	margin-right: 0.6em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	display: block;
+	position: relative;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	overflow: hidden;
+	max-height: 4.5em;
+	word-break: break-word;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style></head><body><article id="1c73e57c-5871-81dc-877d-ff3b0b397b53" class="page sans"><header><div class="page-header-icon undefined"><img class="icon" src="landscape.svg"/></div><h1 class="page-title" dir="auto">ООПТ России (4)</h1><p class="page-description" dir="auto"></p></header><div class="page-body"><div style="display:contents" dir="auto"><p id="1c73e57c-5871-8162-a84d-fbe117cbbb8a" class=""><em><span style="border-bottom:0.05em solid">Примечание</span></em><em>: ООПТ - особо охраняемые природные территории</em></p></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-8149-a966-fcdb83d7b633" class=""><em><span style="border-bottom:0.05em solid">Примечание:</span></em> <em>для каждого из макрорегионов ООПТ приведены в алфавитном порядке</em></p></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-81dc-a3e4-e29067417124" class=""><em>Изучение ООПТ полезно даже не столько само по себе, сколько как возможность лучше запомнить природные зоны и физико-географическую номенклатуру России</em></p></div><div style="display:contents" dir="auto"><h2 id="1c73e57c-5871-8118-acd1-c3fe4a3e34f6" class="">Европейский Север</h2></div><div style="display:contents" dir="auto"><ul id="1c73e57c-5871-8119-990b-c7523d96c1c9" class="bulleted-list"><li style="list-style-type:disc"><strong><span style="border-bottom:0.05em solid">Дарвинский заповедник </span></strong>- Ярославская и вологодская. Создан для изучения этапов развития Рыбинского водохранилища и его воздействия на природные комплексы. 80% площади - болота, преимущественно верховые сфагновые.</li></ul></div><div style="display:contents" dir="auto"><ul id="1c73e57c-5871-81fd-a921-f7ee80631057" class="bulleted-list"><li style="list-style-type:disc"><strong><span style="border-bottom:0.05em solid">Валдайский нацпарк</span></strong>. Новгородская область. Охватывает валдайскую гряду Валдайской возвышенности. Река Полометь. Озёра Боровно, Валдайское, Ужин, Велье</li></ul></div><div style="display:contents" dir="auto"><ul id="1c73e57c-5871-81ee-8c1a-c7ad79420c05" class="bulleted-list"><li style="list-style-type:disc"><strong><span style="border-bottom:0.05em solid">Кандалакшский заповедник</span></strong>. Мурманская область. Два участка в Кандалакшской губе и два участка на севере области - 500 м прибрежной полосы.</li></ul></div><div style="display:contents" dir="auto"><ul id="1c73e57c-5871-81f2-8b98-e4e5c0540968" class="bulleted-list"><li style="list-style-type:disc">В <strong><span style="border-bottom:0.05em solid">Печоро-Илычском заповеднике</span></strong> (девственные леса Коми, наряду с Югыд-Ва) - одна из древнейших палеолитических стоянок, местонахождение плейстоценовой фауны (пещера Медвежья)</li></ul></div><div style="display:contents" dir="auto"><ul id="1c73e57c-5871-81f2-b7a6-d9d494811f39" class="bulleted-list"><li style="list-style-type:disc">В <strong><span style="border-bottom:0.05em solid">Нацпарке Югыд-Ва</span></strong> (Коми, Приполярный Урал) - западная граница ареала кедра сибирского.</li></ul></div><div style="display:contents" dir="auto"><ul id="1c73e57c-5871-8162-ba38-decadcd18123" class="bulleted-list"><li style="list-style-type:disc"><strong><span style="border-bottom:0.05em solid">Пинежский заповедник </span></strong>(Архангельская область, карстовые ландшафты).</li></ul></div><div style="display:contents" dir="auto"><ul id="1c73e57c-5871-817e-9d87-c888a7c4cd12" class="bulleted-list"><li style="list-style-type:disc"><strong><span style="border-bottom:0.05em solid">Кенозерский нацпарк</span></strong> (Архангельская область). Имеет статус Биосферного заповедника (???). Центр - село Вершинино.<div style="display:contents" dir="ltr"><figure id="1c73e57c-5871-8149-b140-ce7b2bc4d2e0" class="image"><a href="image.png"><img style="width:480.0000305175781px" src="image.png"/></a></figure></div></li></ul></div><div style="display:contents" dir="auto"><ul id="1c73e57c-5871-8174-810d-d64ee99f5d25" class="bulleted-list"><li style="list-style-type:disc"><strong><span style="border-bottom:0.05em solid">Ловозерский нацпарк</span></strong> (Архангельская область)</li></ul></div><div style="display:contents" dir="auto"><ul id="1c73e57c-5871-815b-912f-c52817977f70" class="bulleted-list"><li style="list-style-type:disc"><strong><span style="border-bottom:0.05em solid">Лапландский биосферный заповедник</span></strong> - Мурманская область. Массивы Мончетундра и Ловозерская тундра. Заповедник биосферный, также изучается влияние выбросов Оленегорского комбината на природные комплексы.</li></ul></div><div style="display:contents" dir="auto"><ul id="1c73e57c-5871-818c-804f-dfd29b35bd16" class="bulleted-list"><li style="list-style-type:disc"><strong><span style="border-bottom:0.05em solid">Нацпарк Паанаярви </span></strong>- Карелия. Озеро Паанаярви - глубочайшее в Карелии (128 м)</li></ul></div><div style="display:contents" dir="ltr"><figure id="1c73e57c-5871-8159-8eb9-c46c849481f1" class="image" style="text-align:left"><a href="image%201.png"><img style="width:480.0000305175781px" src="image%201.png"/></a></figure></div><div style="display:contents" dir="auto"><hr id="1c73e57c-5871-81eb-b983-c73bf863b05c"/></div><div style="display:contents" dir="auto"><h2 id="1c73e57c-5871-816e-a554-d1079d8ee65f" class="">Центральная Россия</h2></div><div style="display:contents" dir="auto"><ul id="1c73e57c-5871-8136-8f5e-e77470b5ba1c" class="bulleted-list"><li style="list-style-type:disc"><strong><span style="border-bottom:0.05em solid">Воронежский заповедник</span></strong> - участок нетронутого леса среди распаханной степи. Восстанавливают численность бобра.</li></ul></div><div style="display:contents" dir="auto"><ul id="1c73e57c-5871-8175-9868-c6a656704fbb" class="bulleted-list"><li style="list-style-type:disc"><strong><span style="border-bottom:0.05em solid">Калужские засеки (заповедник) </span></strong>- засечная оборонная часть московского государства. Есть зубры. </li></ul></div><div style="display:contents" dir="auto"><ul id="1c73e57c-5871-81a6-9fde-c4229363b44a" class="bulleted-list"><li style="list-style-type:disc"><strong><span style="border-bottom:0.05em solid">Нацпарк Марий-Чодра</span></strong> — в республике Марий-Эл в бассейне реки Илеть, притока Волги. В старичных озерах есть лечебные грязи.</li></ul></div><div style="display:contents" dir="auto"><ul id="1c73e57c-5871-81f2-a506-f596eacdd0f3" class="bulleted-list"><li style="list-style-type:disc"><strong><span style="border-bottom:0.05em solid">Мещера </span></strong>(Владимирская) и <strong><span style="border-bottom:0.05em solid">Мещерский </span></strong>(Рязанская) - крупные нацпарки. Мещерская низменность - канонический пример зандровой равнины. Хвойные леса, нехарактерные для этой местности. Пойма реки Пра - водно-болотные угодья международного значения.</li></ul></div><div style="display:contents" dir="auto"><ul id="1c73e57c-5871-81e9-89e6-db48c25872c9" class="bulleted-list"><li style="list-style-type:disc"><strong><span style="border-bottom:0.05em solid">Мордовский заповедник </span></strong>- у Северной границы республики Мордовия в восточной части Окско-Клязьминской низины. 90% территории - леса, преобладают сосняки. Выхухоль.</li></ul></div><div style="display:contents" dir="auto"><ul id="1c73e57c-5871-81c5-b5dc-cb933008891c" class="bulleted-list"><li style="list-style-type:disc"><strong><span style="border-bottom:0.05em solid">Нургуш </span></strong>- единственный заповедник в Кировской области.</li></ul></div><div style="display:contents" dir="auto"><ul id="1c73e57c-5871-816a-a669-cb32dc2e2a9f" class="bulleted-list"><li style="list-style-type:disc"><strong><span style="border-bottom:0.05em solid">Окский биосферный заповедник </span></strong>- расположен в юго-восточной части Мещёрской низменности. Создавался ради сохранения выхухоли. Реки Ока и Пра, разливаясь, затапливают пойму и надпойменные террасы.</li></ul></div><div style="display:contents" dir="auto"><ul id="1c73e57c-5871-81ba-9533-cb6c1e627a3b" class="bulleted-list"><li style="list-style-type:disc"><strong><span style="border-bottom:0.05em solid">Орловское полесье</span></strong>. 33.3 тыс га занято лесами (крупнейший лесной массив Орловской области). Завезён зубр, есть его вольная популяция. Есть памятные места, связанные с жизнью и деятельностью Тургенева.</li></ul></div><div style="display:contents" dir="auto"><ul id="1c73e57c-5871-8150-a276-ec91b0128052" class="bulleted-list"><li style="list-style-type:disc"><strong><span style="border-bottom:0.05em solid">Нацпарк Плещеево озеро (Переславский) </span></strong>- рядом с г. Переславль-Залесский Ярославской области. Озеро Плещеево является ледниково-аккумулятивным. Эндемик - переславская ряпушка. Петр первый построил тут учебную (потешную) флотилию.<div style="display:contents" dir="ltr"><figure id="1c73e57c-5871-81d7-98d3-da578ceba193" class="image"><a href="image%202.png"><img style="width:432px" src="image%202.png"/></a></figure></div></li></ul></div><div style="display:contents" dir="auto"><ul id="1c73e57c-5871-816a-8f2f-cbd38fe621fa" class="bulleted-list"><li style="list-style-type:disc"><strong><span style="border-bottom:0.05em solid">Приокско-террасный заповедник</span></strong> - на юге Московской области на пологом южном склоне реки Оки. 92% площади - леса, в основном - сосняки. Интересен участок луговой растительности, где произрастают виды, свойственные для более южной местности (Окская флора). Здесь находится центральный зубровый питомник. Биосферный.</li></ul></div><div style="display:contents" dir="auto"><ul id="1c73e57c-5871-81a1-b5af-c0bfca3b960b" class="bulleted-list"><li style="list-style-type:disc"><strong><span style="border-bottom:0.05em solid">Присурский заповедник</span></strong> (Чувашия). Река Сура - третий по количеству приносимой воды приток Волги после Камы и Оки, протекает по Ульяновской (исток), Пензенской, по границе Мордовии и Ульяновской, Нижегородской и Чувашии</li></ul></div><div style="display:contents" dir="auto"><ul id="1c73e57c-5871-812b-a303-fe813dac6785" class="bulleted-list"><li style="list-style-type:disc"><strong><span style="border-bottom:0.05em solid">Нацпарк Смоленское Поозерье</span></strong> - моренно-холмистая, зандровая, озерная равнина. Южный предел распространения Валдайского оледенения. Бассейн Западной Двины, свыше 30 озёр.</li></ul></div><div style="display:contents" dir="auto"><ul id="1c73e57c-5871-81fc-b451-f1d3e37c8ffd" class="bulleted-list"><li style="list-style-type:disc"><strong><span style="border-bottom:0.05em solid">Смольный нацпарк </span></strong>(Мордовия). р. Алатырь, множество родников. Подтаежные хвойно-широколиственные леса, плакорные (водораздельный участок бассейна реки, фитоценозы наименее подвержены влиянию факторов, уменьшающих влияние климата на растительность) и пойменные дубравы. До 85% территории - заповедная и особо охраняемая (внутри нацпарка может быть заповедник!!)</li></ul></div><div style="display:contents" dir="auto"><ul id="1c73e57c-5871-81c0-9960-e54eb8df408c" class="bulleted-list"><li style="list-style-type:disc"><strong><span style="border-bottom:0.05em solid">Угра </span></strong>(Калужская область, примыкает к заповеднику Калужские засеки). Есть источники минеральных вод (Поповский родник, Троице-Екатерининские железистые ключи). На территории есть стоянки каменного века, средневековые городища, курганы, мемориальные усадьбы. В долине угры проходили крупные сражения во время татаро-монгольского, польско-литовского нашествий, войны 1812 года. Монастыри Оптина пустынь и Шамордино, связанные с именами Толстого и Достоевского.</li></ul></div><div style="display:contents" dir="auto"><ul id="1c73e57c-5871-813b-a623-d38a80f81b27" class="bulleted-list"><li style="list-style-type:disc"><strong><span style="border-bottom:0.05em solid">Хоперский заповедник</span></strong>(Воронежская область) - река Хопёр. Создан для сохранения популяции выхухоли.<div style="display:contents" dir="ltr"><figure id="1c73e57c-5871-813f-83e8-e1710f6488fe" class="image"><a href="image%203.png"><img style="width:384px" src="image%203.png"/></a></figure></div></li></ul></div><div style="display:contents" dir="auto"><ul id="1c73e57c-5871-815f-93a2-f7b5c4369440" class="bulleted-list"><li style="list-style-type:disc"><strong><span style="border-bottom:0.05em solid">Центрально-лесной</span></strong> (запад Тверской области) - водораздел Волги и Западной Двины. 18% территории - сфагновые верховые болота (”Катин мох” и “Старосельский мох”). Преобладают еловые леса, сосновые, как правило, приурочены к окраинам болот.</li></ul></div><div style="display:contents" dir="auto"><ul id="1c73e57c-5871-8198-957b-f7aec7eaea98" class="bulleted-list"><li style="list-style-type:disc"><strong><span style="border-bottom:0.05em solid">Центрально-черноземный</span></strong> (Курская и Белгородская область). 6 разобщенных участков, охраняется нетронутая лесостепь.</li></ul></div><div style="display:contents" dir="auto"><ul id="1c73e57c-5871-8169-8b63-e6cba5a5a12b" class="bulleted-list"><li style="list-style-type:disc"><strong><span style="border-bottom:0.05em solid">Чаваш Вармане</span></strong> (Чувашия). расположен на севере Приволжской возвышенности. Преобладают сосновые леса, встречаются участки коренных лесов из ели, дуба, липы и т.п.</li></ul></div><div style="display:contents" dir="auto"><hr id="1c73e57c-5871-81b2-80f2-c0febe0ed34f"/></div><div style="display:contents" dir="auto"><h2 id="1c73e57c-5871-81ca-b81b-ffa0f53c5215" class="">Поволжье</h2></div><div style="display:contents" dir="auto"><ul id="1c73e57c-5871-8120-8a9a-dc4398632009" class="bulleted-list"><li style="list-style-type:disc"><strong><span style="border-bottom:0.05em solid">Астраханский Биосферный заповедник</span></strong> - самый старый на территории современной России, учрежден в 1919 году. Расположен в дельте Волги. Мелкие островки, их разделяют ерики (протоки). Култуки (мелководные заливы) и авандельта. Дельта Волги - водно-болотное угоде международного значения.</li></ul></div><div style="display:contents" dir="auto"><ul id="1c73e57c-5871-811b-b242-e4b8bb0291b3" class="bulleted-list"><li style="list-style-type:disc"><strong><span style="border-bottom:0.05em solid">Богдинско-Баскунчакский.</span></strong> Озеро Баскунчак - крупнейшее соленое в стране после озера Чаны. Рельеф представлен морскими аккумулятивными равнинами с развитым подземным карстом. Черная и белая полынь, тюльпан Шренка, есть сайгаки. “Гора” Большое Богдо (152 м) - высшая точка Астраханской области (самого низкого из регионов РФ по максимальной высоте).<div style="display:contents" dir="ltr"><figure id="1c73e57c-5871-8126-9675-caa5ab7e2e74" class="image"><a href="image%204.png"><img style="width:432px" src="image%204.png"/></a></figure></div></li></ul></div><div style="display:contents" dir="auto"><ul id="1c73e57c-5871-8151-95bd-fd645652c56e" class="bulleted-list"><li style="list-style-type:disc"><strong><span style="border-bottom:0.05em solid">Волжско-Камский заповедник</span></strong> - В Татарстане, недалеко от Казани, в месте слияния этих двух рек.</li></ul></div><div style="display:contents" dir="auto"><ul id="1c73e57c-5871-817c-9ab0-d6746e4af6b9" class="bulleted-list"><li style="list-style-type:disc"><strong><span style="border-bottom:0.05em solid">Жигулевский заповедник</span></strong> - на полуострове Самарская Лука. Есть эндемики (молочай жигулевский, качим жигулевский). Жигулевские горы.<div style="display:contents" dir="ltr"><figure id="1c73e57c-5871-8171-8e23-c103f7183aaa" class="image"><a href="image%205.png"><img style="width:528px" src="image%205.png"/></a></figure></div></li></ul></div><div style="display:contents" dir="auto"><ul id="1c73e57c-5871-8180-af3f-ecb1d9a58063" class="bulleted-list"><li style="list-style-type:disc"><strong><span style="border-bottom:0.05em solid">Нижняя Кама</span></strong> - национальный парк в Татарстане по обеим берегам реки Кама вблизи города Нижнекамск.</li></ul></div><div style="display:contents" dir="auto"><ul id="1c73e57c-5871-81c1-8c14-c11285a1ca07" class="bulleted-list"><li style="list-style-type:disc"><strong><span style="border-bottom:0.05em solid">Приволжская Лесостепь</span></strong> - заповедник на севере Пензенской области. Маленький, состоит из пяти участков.</li></ul></div><div style="display:contents" dir="auto"><ul id="1c73e57c-5871-8133-b350-efe518934637" class="bulleted-list"><li style="list-style-type:disc"><strong><span style="border-bottom:0.05em solid">Самарская Лука</span></strong> - нацпарк в Жигулевских горах</li></ul></div><div style="display:contents" dir="auto"><ul id="1c73e57c-5871-818d-921a-eeec796e8392" class="bulleted-list"><li style="list-style-type:disc"><strong><span style="border-bottom:0.05em solid">Хвалынский</span></strong> - в Саратовской области на высоком правом берегу Волги</li></ul></div><div style="display:contents" dir="auto"><ul id="1c73e57c-5871-8102-a565-fc341b5722ab" class="bulleted-list"><li style="list-style-type:disc"><strong><span style="border-bottom:0.05em solid">Биосферный заповедник Черные Земли</span></strong> - крупнейший по площади в Поволжье - в Калмыкии - состоит из двух участков: Черные Земли (охрана полупустынных ландшафтов) и озеро Маныч-Гудило (орнитологический)</li></ul></div><div style="display:contents" dir="auto"><hr id="1c73e57c-5871-81b5-962d-fb5b1db9063b"/></div><div style="display:contents" dir="auto"><h2 id="1c73e57c-5871-814b-ac69-f2042877332c" class="">Южная Россия</h2></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-8100-88ae-ee913ec5853d" class="">Нацпарков всего два - <strong><span style="border-bottom:0.05em solid">Приэльбрусье</span></strong> в КБР (река Баксан, рельеф альпийский с формами ледниковой экзарации) и <strong><span style="border-bottom:0.05em solid">Сочинский</span></strong>. </p></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-8152-9151-da90956195f1" class="">Заповедники:</p></div><div style="display:contents" dir="auto"><ul id="1c73e57c-5871-8197-97ac-fd1d328e867a" class="bulleted-list"><li style="list-style-type:disc"><strong><span style="border-bottom:0.05em solid">Ростовский </span></strong>- Дерновинно-злаковые и полынные степи. Одна из достопримечательностей - стадо мустангов (одичавших лошадей) на острове Водный, образовавшемся в одночасье после запуска Невинномысского канала</li></ul></div><div style="display:contents" dir="auto"><ul id="1c73e57c-5871-810d-b85e-db3f2e1fedeb" class="bulleted-list"><li style="list-style-type:disc"><strong><span style="border-bottom:0.05em solid">Кавказский  </span></strong>- два участка: основной горный и реликтовая тисо-самшитовая роща на черноморском побережье. 500-1500 метров - буковые леса, затем до 2500 - пихта и ель, затем заросли рододендрона кавказского и альпийские луга.</li></ul></div><div style="display:contents" dir="ltr"><figure id="1c73e57c-5871-8169-8be7-c7860df673e2" class="image" style="text-align:left"><a href="image%206.png"><img style="width:479.0000305175781px" src="image%206.png"/></a></figure></div><div style="display:contents" dir="auto"><ul id="1c73e57c-5871-8150-ad73-cee624e39a82" class="bulleted-list"><li style="list-style-type:disc"><strong><span style="border-bottom:0.05em solid">Дагестанский </span></strong>- участки Кизлярский (Побережье Кизлярского залива Каспийского моря. Фламинго, пеликаны, осетровые в заливе) и Сарыкумский (крупнейший в Евразии Бархан Сарыкум высотой 262 метра. Склоны покрыты типичной псаммофитной растительностью, у подножия бьют ключи, произрастают тополь, лох и др.)</li></ul></div><div style="display:contents" dir="auto"><ul id="1c73e57c-5871-8168-9200-dfb4698d11b3" class="bulleted-list"><li style="list-style-type:disc"><strong><span style="border-bottom:0.05em solid">Кабардино-Балкарский</span></strong>. 60% территории - ледники и скалы. 13% - леса, 5% - рододендроновые заросли. Луга и пустоши, выше - субнивальный и нивальный пояса</li></ul></div><div style="display:contents" dir="auto"><ul id="1c73e57c-5871-816b-a121-f01211eb21ee" class="bulleted-list"><li style="list-style-type:disc"><strong><span style="border-bottom:0.05em solid">Северо-Осетинский</span></strong> - юг Северной Осетии</li></ul></div><div style="display:contents" dir="auto"><ul id="1c73e57c-5871-812f-ba47-c564f9e4e915" class="bulleted-list"><li style="list-style-type:disc"><strong><span style="border-bottom:0.05em solid">Тебердинский</span></strong>. Участки Тебердинский и Архызский. Лесной пояс - бук и дуб, темнохвойные леса с тисом ягодным в подлеске.</li></ul></div><div style="display:contents" dir="auto"><hr id="1c73e57c-5871-81d5-b59c-fe7393f15f99"/></div><div style="display:contents" dir="auto"><h2 id="1c73e57c-5871-813b-8efc-f39d3bc746bb" class="">Урал</h2></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-81e5-bcea-c94c39dfd597" class="">Оренбургская область: <strong><span style="border-bottom:0.05em solid">Оренбургский заповедник</span></strong> из 4 участков</p></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-8158-92cb-e82bcc5e0adf" class="">Удмуртия: <strong><span style="border-bottom:0.05em solid">Нечкинский нацпарк</span></strong> (долина реки Камы с глубиной вреза 100-160 метров и шириной 3-20 км)</p></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-8169-855f-eee9b0aadf20" class="">Свердловская область: </p></div><div style="display:contents" dir="auto"><ul id="1c73e57c-5871-81cd-9ea0-ccc1b55bc6e1" class="bulleted-list"><li style="list-style-type:disc"><strong><span style="border-bottom:0.05em solid">Заповедник Денежкин Камень </span></strong>(водораздел, высоты до 1500 м, южная граница ареала распространения северного оленя)</li></ul></div><div style="display:contents" dir="auto"><ul id="1c73e57c-5871-810f-a68a-e2e1bcae2cc0" class="bulleted-list"><li style="list-style-type:disc"><strong><span style="border-bottom:0.05em solid">Висимский заповедник </span></strong>(низкие горы до 700м, пихтово-Еловые леса, водораздел)</li></ul></div><div style="display:contents" dir="auto"><ul id="1c73e57c-5871-811e-bffa-dde82658846f" class="bulleted-list"><li style="list-style-type:disc"><strong><span style="border-bottom:0.05em solid">нацпарк Припышминские боры</span></strong></li></ul></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-8136-885f-f1fc65ff7826" class="">Башкирия: <div class="indented"><div style="display:contents" dir="auto"><ul id="1c73e57c-5871-814a-af20-e1f927e49fd1" class="bulleted-list"><li style="list-style-type:disc"><strong><span style="border-bottom:0.05em solid">нацпарк БаШкИрИя</span></strong> (платообразные возвышенности Южного Урала, широко распространен карст (природный мост на реке Куперля)),</li></ul></div><div style="display:contents" dir="auto"><ul id="1c73e57c-5871-814e-afc3-e1d28f23073b" class="bulleted-list"><li style="list-style-type:disc"> Заповедник <strong><span style="border-bottom:0.05em solid">БашкИрСкий</span></strong></li></ul></div><div style="display:contents" dir="auto"><ul id="1c73e57c-5871-814f-b698-c11129e7235e" class="bulleted-list"><li style="list-style-type:disc"><strong><span style="border-bottom:0.05em solid">Шульган-Таш</span></strong> (Заповедник. Отделился от Башкирского заповедника. Крупная одноименная пещера (или Капова пещера) с наскальными рисунками времен палеолита)<div style="display:contents" dir="ltr"><figure id="1c73e57c-5871-8138-918e-c20bdbcdc1ab" class="image"><a href="image%207.png"><img style="width:480px" src="image%207.png"/></a></figure></div></li></ul></div><div style="display:contents" dir="auto"><ul id="1c73e57c-5871-81b3-bb5a-ee07d510b25d" class="bulleted-list"><li style="list-style-type:disc"><strong><span style="border-bottom:0.05em solid">Южно-Уральский заповедник</span></strong></li></ul></div></div></p></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-8179-89e0-ef8a23499fa6" class="">Челябинская область: <div class="indented"><div style="display:contents" dir="auto"><ul id="1c73e57c-5871-814b-8401-f72920d1add7" class="bulleted-list"><li style="list-style-type:disc"><strong><span style="border-bottom:0.05em solid">Ильменский заповедник</span></strong> (низкие горы, вершины покрыты лиственнично-сосновыми лесами. Гора Ильмень)</li></ul></div><div style="display:contents" dir="auto"><ul id="1c73e57c-5871-81f0-bf05-dd5afe9e7a61" class="bulleted-list"><li style="list-style-type:disc"><strong><span style="border-bottom:0.05em solid">Нацпарк Таганай</span></strong> - огромные курумники, состоящие из авантюрина<div style="display:contents" dir="ltr"><figure id="1c73e57c-5871-819f-9980-f64e8176e079" class="image"><a href="image%208.png"><img style="width:480.0000305175781px" src="image%208.png"/></a></figure></div></li></ul></div><div style="display:contents" dir="auto"><ul id="1c73e57c-5871-81fe-8977-d2349930d0eb" class="bulleted-list"><li style="list-style-type:disc"><strong><span style="border-bottom:0.05em solid">Нацпарк Зюраткуль</span></strong> (Саткинский район). Включает высокогорное озеро Зюраткуль. Южная тайга (ели, сосны). Наиболее высокогорная часть Южного Урала (гора Большой Нургуш)</li></ul></div></div></p></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-81d2-957b-d793d34d9fc0" class="">Пермский край:<div class="indented"><div style="display:contents" dir="auto"><ul id="1c73e57c-5871-81a8-b031-e6d6e877f570" class="bulleted-list"><li style="list-style-type:disc"> <strong><span style="border-bottom:0.05em solid">Вишерский </span></strong>(р. Вишера - приток Камы. Среднетаежные елово-пихтовые леса, на большей высоте - можжевельник сибирский. Водится соболь!), </li></ul></div><div style="display:contents" dir="auto"><ul id="1c73e57c-5871-8164-b053-db5d4fda1adc" class="bulleted-list"><li style="list-style-type:disc"><strong><span style="border-bottom:0.05em solid">Басеги </span></strong>(организован для охраны участков коренной горной тайги. Останцы выветривания, языки каменных россыпей)</li></ul></div></div></p></div><div style="display:contents" dir="auto"><hr id="1c73e57c-5871-81ae-9923-ec4d281228c7"/></div><div style="display:contents" dir="auto"><h2 id="1c73e57c-5871-81fe-96c5-edf8bcd186bc" class="">Западная Сибирь</h2></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-81c5-898a-e59e98ecfd12" class=""><strong><span style="border-bottom:0.05em solid">Нацпарк Шорский</span></strong> (Таштагольский район Кемеровской области) - Средней высоты горы. Черневая тайга. Активно ищут снежного человека.</p></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-8164-9c18-c42945f78784" class="">Заповедники:</p></div><div style="display:contents" dir="auto"><ul id="1c73e57c-5871-813c-bdef-db8c780284cc" class="bulleted-list"><li style="list-style-type:disc"><strong><span style="border-bottom:0.05em solid">Алтайский</span></strong> - включает озеро Телецкое. Архар, ирбис.<div style="display:contents" dir="ltr"><figure id="1c73e57c-5871-81fc-8dac-ebf500fbb3ac" class="image"><a href="image%209.png"><img style="width:432px" src="image%209.png"/></a></figure></div><div style="display:contents" dir="ltr"><figure id="1c73e57c-5871-8100-88e1-c1fd4d483474" class="image"><a href="image%2010.png"><img style="width:432px" src="image%2010.png"/></a></figure></div></li></ul></div><div style="display:contents" dir="auto"><ul id="1c73e57c-5871-812e-acf3-fc54f31db372" class="bulleted-list"><li style="list-style-type:disc"><strong><span style="border-bottom:0.05em solid">Верхнетазовский </span></strong>- северная тайга и болота</li></ul></div><div style="display:contents" dir="auto"><ul id="1c73e57c-5871-811c-ae34-c0256b2a89db" class="bulleted-list"><li style="list-style-type:disc"><strong><span style="border-bottom:0.05em solid">Гыданский </span></strong>- северная оконечность Гыданского полуострова, о. Олений</li></ul></div><div style="display:contents" dir="auto"><ul id="1c73e57c-5871-8100-b2ec-d292830e1b96" class="bulleted-list"><li style="list-style-type:disc"><strong><span style="border-bottom:0.05em solid">Катунский биосферный заповедник</span></strong> - в Республике Алтай. Катунский хребет и хребет Листвяга. Истоки реки Катунь. Ледниковый рельеф.</li></ul></div><div style="display:contents" dir="auto"><ul id="1c73e57c-5871-8150-89a1-d79e2e30a936" class="bulleted-list"><li style="list-style-type:disc"><strong><span style="border-bottom:0.05em solid">Кузнецкий Алатау</span></strong> - охрана горных природных комплексов одноимённого горного массива в условиях интенсивной горно-добывающей и лесной промышленности</li></ul></div><div style="display:contents" dir="auto"><ul id="1c73e57c-5871-819c-b5a2-c5937ecbd95b" class="bulleted-list"><li style="list-style-type:disc"><strong><span style="border-bottom:0.05em solid">Малая Сосьва</span></strong> (ХМАО) - создан для восстановления популяций промысловых животных в Западной Сибири.</li></ul></div><div style="display:contents" dir="auto"><ul id="1c73e57c-5871-8185-9bf2-d4050acd3715" class="bulleted-list"><li style="list-style-type:disc"><strong><span style="border-bottom:0.05em solid">Юганский </span></strong>(ХМАО) - в бассейне реки Большой Юган.</li></ul></div><div style="display:contents" dir="auto"><hr id="1c73e57c-5871-819b-956f-f2077b5ce4af"/></div><div style="display:contents" dir="auto"><h2 id="1c73e57c-5871-81cb-a893-ffdb941d368a" class="">Восточная Сибирь</h2></div><div style="display:contents" dir="auto"><ul id="1c73e57c-5871-81f2-91f0-f8e0402aa1f4" class="bulleted-list"><li style="list-style-type:disc">Охрана Байкала со всех сторон - <strong><span style="border-bottom:0.05em solid">Байкальский</span></strong>, <strong><span style="border-bottom:0.05em solid">Байкало-Ленский</span></strong>, <strong><span style="border-bottom:0.05em solid">Баргузинский </span></strong>заповедники, <strong><span style="border-bottom:0.05em solid">Прибайкальский </span></strong>и <strong><span style="border-bottom:0.05em solid">Забайкальский </span></strong>нацпарки</li></ul></div><div style="display:contents" dir="auto"><ul id="1c73e57c-5871-8168-862f-c6c4eb20094a" class="bulleted-list"><li style="list-style-type:disc"><strong><span style="border-bottom:0.05em solid">Большой Арктический заповедник</span></strong> (Крупнейший в России и в Евразии, северное побережье Таймыра + прилегающая акватория Северного Ледовитого океана. Мыс Челюскин.)</li></ul></div><div style="display:contents" dir="auto"><ul id="1c73e57c-5871-81f6-b543-d37704bcec41" class="bulleted-list"><li style="list-style-type:disc"><strong><span style="border-bottom:0.05em solid">Таймырский биосферный заповедник </span></strong>- озеро Таймыр, горы Бырранга. Тундра и лесотундра (выше 72град. северной широты!!). Самое большое в мире дикое стадо Северного оленя. Есть овцебык (реинтродуцирован из Канады)</li></ul></div><div style="display:contents" dir="auto"><ul id="1c73e57c-5871-81ba-8d89-c7b545598462" class="bulleted-list"><li style="list-style-type:disc"><strong><span style="border-bottom:0.05em solid">Путоранский заповедник </span></strong>- плато Путорана</li></ul></div><div style="display:contents" dir="auto"><ul id="1c73e57c-5871-812d-bf69-daedc537fa58" class="bulleted-list"><li style="list-style-type:disc"><strong><span style="border-bottom:0.05em solid">Центральносибирский биосферный заповедник</span></strong> - Эвенкийский район Красноярского края. Среднесибирское плоскогорье и среднее течение Енисея.</li></ul></div><div style="display:contents" dir="auto"><ul id="1c73e57c-5871-81b9-9816-f7a619055bd4" class="bulleted-list"><li style="list-style-type:disc"><strong><span style="border-bottom:0.05em solid">Национальный парк Красноярские Столбы</span></strong> - совсем рядом с Красноярском. Около 5% территории занимает рекреационная зона, которую ежегодно посещают около 700 тыс. туристов. Остальное - заповедная зона. Сформировалось такое социокультурное явление, как столбизм (занятие скалолазанием без страховочных приспособлений и стиль жизни). Сами Столбы - огромные сиенитовые останцы, имеющих названия “Дед”, “Бабка”, “Внучка”, “Перья”, “Львиные Ворота”, etc</li></ul></div><div style="display:contents" dir="auto"><ul id="1c73e57c-5871-819b-afe9-d69209b6a309" class="bulleted-list"><li style="list-style-type:disc"><strong><span style="border-bottom:0.05em solid">Саяно-Шушенский</span></strong> - создан для изучения влияния одноименного водохранилища на природные сообщества. Основной охраняемый вид - снежный барс.</li></ul></div><div style="display:contents" dir="auto"><ul id="1c73e57c-5871-8198-b071-df86407e587a" class="bulleted-list"><li style="list-style-type:disc"><strong><span style="border-bottom:0.05em solid">Биосферный Заповедник Убсунурская котловина</span></strong> (Тыва) - охрана российской части Убсунурской котловины, названной в честь трансграничного соленого озера Убсу-Нуур. Главная особенность котловины - наличие практически всех природных ландшафтов умеренного пояса (от полупустынь до горных тундр)<div style="display:contents" dir="ltr"><figure id="1c73e57c-5871-810f-804a-e8a8aacf74c7" class="image"><a href="image%2011.png"><img style="width:432px" src="image%2011.png"/></a></figure></div></li></ul></div><div style="display:contents" dir="auto"><ul id="1c73e57c-5871-81f3-8989-c6faf4564061" class="bulleted-list"><li style="list-style-type:disc"><strong><span style="border-bottom:0.05em solid">Витимский </span></strong>(Иркутская область)</li></ul></div><div style="display:contents" dir="auto"><hr id="1c73e57c-5871-8127-ab46-ca1e2af8c1e5"/></div><div style="display:contents" dir="auto"><h2 id="1c73e57c-5871-816c-b7e2-fe122d01ac1c" class="">Дальний Восток</h2></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-8113-9a86-caf684b33ba6" class=""><strong><span style="border-bottom:0.05em solid">Нацпарки Дом леопарда</span></strong> (дальневосточного леопарда всего в мире около 110 особей, из которых половина - здесь) и <strong><span style="border-bottom:0.05em solid">Командорский </span></strong>(самый большой нацпарк России. До 2022 года был заповедником. Круглогодичные наблюдения за китовыми. Могила Беринга (он был Командором, в честь чего и назван архипелаг))</p></div><div style="display:contents" dir="auto"><p id="1c73e57c-5871-8187-9e58-ee73e68ef270" class=""><strong><span style="border-bottom:0.05em solid">Заповедники:</span></strong></p></div><div style="display:contents" dir="auto"><ul id="1c73e57c-5871-8186-b00f-f9168b188e52" class="bulleted-list"><li style="list-style-type:disc"><strong>Бастак </strong>(Еврейская АО). Хвойно-широколиственные леса с доминированием кедра и значительным участием липы. Изюбрь, Гималайский медведь, Амурский лесной кот, Даурский журавль, Утка-мандаринка</li></ul></div><div style="display:contents" dir="auto"><ul id="1c73e57c-5871-8190-9993-c4772237b783" class="bulleted-list"><li style="list-style-type:disc"><strong><span style="border-bottom:0.05em solid">Дальневосточный морской</span></strong> - у южной границы Приморского края, в заливе Петра Великого. 98% площади - акватория.</li></ul></div><div style="display:contents" dir="auto"><ul id="1c73e57c-5871-8181-8a22-e8d2b5f91608" class="bulleted-list"><li style="list-style-type:disc"><strong><span style="border-bottom:0.05em solid">Кедровая падь (Биосферный)</span></strong> - тоже на южной окраине Приморского края. Назван в честь реки Кедровая. Падь - покрытый лесом овраг. Огромное видовое разнообразие растений. Есть дальневосточные леопарды.</li></ul></div><div style="display:contents" dir="auto"><ul id="1c73e57c-5871-816d-886e-c3441a6f9afe" class="bulleted-list"><li style="list-style-type:disc"><strong><span style="border-bottom:0.05em solid">Комсомольский</span></strong> (около Комсомольска на Амуре, Хабаровский край)</li></ul></div><div style="display:contents" dir="auto"><ul id="1c73e57c-5871-8140-92fd-c0c872030f4f" class="bulleted-list"><li style="list-style-type:disc"><strong><span style="border-bottom:0.05em solid">Корякский</span></strong> (у основания полуострова Камчатка, Корякское нагорье). Бухта Лаврова - один из немногочисленных в России фьордов. </li></ul></div><div style="display:contents" dir="auto"><ul id="1c73e57c-5871-8154-928e-e2d5cbac32a8" class="bulleted-list"><li style="list-style-type:disc"><strong><span style="border-bottom:0.05em solid">Кроноцкий (Биосферный).</span></strong> 8 вулканов, высочайший из которых - Кроноцкая сопка (3528м), долина гейзеров, озеро КРоноцкое - крупнейшее на Камчатке. Леса каменной березы. Одна из крупнейших в России популяций бурого медведя.</li></ul></div><div style="display:contents" dir="auto"><ul id="1c73e57c-5871-8108-8295-eef44fe8b048" class="bulleted-list"><li style="list-style-type:disc"><strong><span style="border-bottom:0.05em solid">Магаданский</span></strong> - 4 участка на западе области, в сотнях км от Магадана. Кедровый стланик, лиственница. На побережьях - лежбища морских млекопитающих.</li></ul></div><div style="display:contents" dir="auto"><ul id="1c73e57c-5871-8173-b0ee-e8b6014524da" class="bulleted-list"><li style="list-style-type:disc"><strong><span style="border-bottom:0.05em solid">Олёкминский </span></strong>- на правобережье Олёкмы, второго по величине притока Лены.</li></ul></div><div style="display:contents" dir="auto"><ul id="1c73e57c-5871-8116-9da4-cbfc3ebd5e62" class="bulleted-list"><li style="list-style-type:disc"><strong><span style="border-bottom:0.05em solid">Остров Врангеля</span></strong> - единственный в ЧАО. Белый медведь, морж, серый кит, овцебык (реинтродуцирован). За несколько последних ледниковых периодов ни разу не покрывался льдами полностью, благодаря чему биоценозы тундры здесь сохранились в том же виде, в каком были в эпоху плейстоцена. Не имеет равных по числу эндемиков среди арктических островов (включая Гренландию).</li></ul></div><div style="display:contents" dir="ltr"><figure id="1c73e57c-5871-816e-9ddb-deb238430ab5" class="image" style="text-align:left"><a href="image%2012.png"><img style="width:528px" src="image%2012.png"/></a></figure></div><div style="display:contents" dir="auto"><ul id="1c73e57c-5871-818a-9dc0-cd5291262e8a" class="bulleted-list"><li style="list-style-type:disc"><strong><span style="border-bottom:0.05em solid">Поронайский</span></strong> - около города Поронайск на Сахалине. Мыс Терпения. Охрана Горных, болотистых таёжных экосистем, сохранение мест гнездования морских птиц</li></ul></div><div style="display:contents" dir="auto"><ul id="1c73e57c-5871-81ca-926f-d6b338f56028" class="bulleted-list"><li style="list-style-type:disc"><strong><span style="border-bottom:0.05em solid">Сихотэ-Алинский</span></strong> (крупнейший на юге Дальнего Востока России). Первоначально создан для охраны соболя. Сейчас основное направление деятельности - наблюдение за амурским тигром.</li></ul></div><div style="display:contents" dir="auto"><ul id="1c73e57c-5871-814e-bc94-c5dbb3279af4" class="bulleted-list"><li style="list-style-type:disc"><strong><span style="border-bottom:0.05em solid">Усть-Ленский</span></strong> - в дельте Лены. Очень крупный. На острове Тит-Ары - самый северный в мире массив леса (даурская лиственница).</li></ul></div><div style="display:contents" dir="auto"><ul id="1c73e57c-5871-81dc-8720-c795be90e4ee" class="bulleted-list"><li style="list-style-type:disc"><strong><span style="border-bottom:0.05em solid">Ханкайский</span></strong> (биосферный) - трансграничное озеро Ханка. Наиболее редкие обитатели - японский и даурский журавль.</li></ul></div><div style="display:contents" dir="auto"><ul id="1c73e57c-5871-8172-b407-c33d6ee6adcc" class="bulleted-list"><li style="list-style-type:disc"><strong><span style="border-bottom:0.05em solid">Хинганский</span></strong> (юг Амурской области)</li></ul></div></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>
